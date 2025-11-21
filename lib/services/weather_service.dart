@@ -2,9 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class WeatherService {
-  // API Key dari OpenWeatherMap (gratis)
-  static const String apiKey =
-      '01f743c555d888b491e94e13b1313eeb'; // Ganti dengan API key Anda
+  static const String apiKey = '01f743c555d888b491e94e13b1313eeb';
   static const String baseUrl = 'https://api.openweathermap.org/data/2.5';
 
   // Daftar pasangan [Nama Kota, Nama Provinsi]
@@ -67,7 +65,7 @@ class WeatherService {
     ['Timika', 'Papua Tengah'],
   ];
 
-  // Get weather by coordinates (TIDAK BERUBAH)
+  // Get weather by coordinates
   Future<Map<String, dynamic>> getWeatherByCoordinates(
     double lat,
     double lon,
@@ -89,10 +87,9 @@ class WeatherService {
     }
   }
 
-  // Get weather by city name (DIPERBARUI untuk menangani format "Kota, Provinsi")
+  // Get weather by city name
   Future<Map<String, dynamic>> getWeatherByCity(String cityName) async {
     try {
-      // **Penting:** OpenWeatherMap hanya menerima nama kota (tanpa provinsi).
       // Kita perlu mengambil bagian pertama dari string jika ada koma.
       final cleanCityName = cityName.split(',')[0].trim();
 
@@ -114,7 +111,7 @@ class WeatherService {
     }
   }
 
-  // Search cities (autocomplete) (DIPERBARUI untuk menampilkan provinsi)
+  // Search cities (autocomplete)
   Future<List<String>> searchCities(String query) async {
     if (query.isEmpty) {
       // Jika query kosong, tampilkan 10 kota utama dengan provinsinya.
@@ -136,12 +133,12 @@ class WeatherService {
         .toList();
   }
 
-  // Get weather icon URL (TIDAK BERUBAH)
+  // Get weather icon URL
   String getIconUrl(String iconCode) {
     return 'https://openweathermap.org/img/wn/$iconCode@4x.png';
   }
 
-  // Get weather description in Indonesian (TIDAK BERUBAH)
+  // Get weather description in Indonesian
   String getWeatherDescription(String main) {
     switch (main.toLowerCase()) {
       case 'clear':
